@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旅とこ｜大阪発・関西のデートや旅行はお任せ！</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #C46A4A;
+      --primary-light: #D4956F;
+      --accent: #3A6B5E;
+      --bg: #FAF7F4;
+      --bg-card: #FFFFFF;
+      --text: #1A1A1A;
+      --text-light: #5C5C5C;
+      --text-muted: #8A8A8A;
+      --border: rgba(0,0,0,.07);
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 2;
+      font-weight: 400;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(250,247,244,.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+    .nav-logo {
+      font-weight: 700; font-size: 1.3rem;
+      color: var(--text);
+      letter-spacing: .08em;
+    }
+    .nav-logo span { color: var(--primary); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-light);
+      font-size: .82rem; font-weight: 400; letter-spacing: .06em;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .hamburger {
+      display: none; background: none; border: none; cursor: pointer;
+      flex-direction: column; gap: 5px; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 1.5px; background: var(--text);
+      transition: .3s;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 140px 24px 80px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      padding: 6px; opacity: .18;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(250,247,244,.6) 0%,
+        rgba(250,247,244,.92) 40%,
+        rgba(250,247,244,.98) 70%,
+        var(--bg) 100%
+      );
+    }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 700px; }
+    .hero-sub {
+      font-size: .8rem; color: var(--text-muted);
+      letter-spacing: .2em; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      letter-spacing: .04em;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-desc {
+      font-size: .95rem; color: var(--text-light);
+      max-width: 480px; margin: 0 auto 40px;
+      font-weight: 300;
+    }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 36px;
+      font-family: inherit; font-size: .88rem; font-weight: 500;
+      text-decoration: none; cursor: pointer; border: none;
+      letter-spacing: .06em;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--primary); color: #fff;
+      border-radius: 2px;
+      box-shadow: 0 4px 16px rgba(196,106,74,.25);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 24px rgba(196,106,74,.35); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--text);
+      border-radius: 2px;
+    }
+    .btn-outline:hover { background: rgba(0,0,0,.03); }
+
+    .hero-stats {
+      display: flex; justify-content: center; gap: 56px;
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--text);
+    }
+    .stat-label { font-size: .75rem; color: var(--text-muted); margin-top: 4px; letter-spacing: .08em; }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 100px 24px; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header .tag {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: .04em;
+    }
+    .section-header p {
+      color: var(--text-light); max-width: 520px; margin: 0 auto;
+      font-size: .9rem; font-weight: 300;
+    }
+
+    /* ─── ABOUT ─── */
+    .about { background: #fff; }
+    .about-grid {
+      max-width: 1040px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .about-visual img {
+      width: 100%; aspect-ratio: 9/16;
+      object-fit: cover; border-radius: 4px;
+    }
+    .about-visual img:nth-child(2) { margin-top: 32px; }
+    .about-text h3 {
+      font-size: 1.5rem; font-weight: 700; margin-bottom: 24px;
+      line-height: 1.6; letter-spacing: .04em;
+    }
+    .about-text p {
+      color: var(--text-light); margin-bottom: 16px;
+      font-size: .9rem; font-weight: 300;
+    }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .about-tag {
+      background: var(--bg);
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      font-size: .78rem; font-weight: 400; color: var(--text-light);
+      letter-spacing: .04em;
+    }
+
+    /* ─── VIDEO GALLERY ─── */
+    .gallery-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+    .gallery-item img {
+      width: 100%; aspect-ratio: 9/16;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,.7) 0%, transparent 50%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-title {
+      color: #fff; font-size: .82rem; font-weight: 500;
+      line-height: 1.5; letter-spacing: .02em;
+    }
+    .gallery-views {
+      color: rgba(255,255,255,.7); font-size: .7rem;
+      font-family: 'Montserrat', sans-serif;
+      margin-top: 4px;
+    }
+    .gallery-play {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px; height: 48px;
+      background: rgba(255,255,255,.9);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .gallery-play::after {
+      content: '';
+      display: block;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 8px 0 8px 14px;
+      border-color: transparent transparent transparent var(--text);
+      margin-left: 3px;
+    }
+    .gallery-item:hover .gallery-play { opacity: 1; }
+
+    .gallery-more {
+      text-align: center; margin-top: 48px;
+    }
+
+    /* ─── POPULAR PICKS ─── */
+    .picks { background: #fff; }
+    .picks-grid {
+      max-width: 1040px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .pick-card {
+      text-decoration: none; color: var(--text);
+      display: block;
+      transition: transform .3s;
+    }
+    .pick-card:hover { transform: translateY(-4px); }
+    .pick-thumb {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .pick-thumb img {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+    .pick-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--primary); color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .65rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 2px;
+      letter-spacing: .05em;
+    }
+    .pick-card h4 {
+      font-size: .95rem; font-weight: 500;
+      line-height: 1.6; letter-spacing: .02em;
+      margin-bottom: 6px;
+    }
+    .pick-card .pick-meta {
+      font-size: .75rem; color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* ─── SNS ─── */
+    .sns-grid {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .sns-card {
+      text-align: center;
+      padding: 32px 16px;
+      border: 1px solid var(--border);
+      text-decoration: none; color: var(--text);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      background: #fff;
+    }
+    .sns-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+      border-color: var(--primary);
+    }
+    .sns-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; margin: 0 auto 14px;
+      color: #fff; font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .sns-ig { background: linear-gradient(135deg, #833AB4, #E1306C, #F77737); }
+    .sns-tt { background: #000; }
+    .sns-yt { background: #FF0000; }
+    .sns-lm { background: linear-gradient(135deg, #FFE135, #FFC700); color: #333 !important; }
+    .sns-card h5 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .85rem; font-weight: 600; margin-bottom: 4px;
+    }
+    .sns-card p { font-size: .75rem; color: var(--text-light); font-weight: 300; }
+    .sns-handle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .7rem; color: var(--text-muted); margin-top: 8px;
+    }
+
+    /* ─── STRENGTHS ─── */
+    .strengths { background: #fff; }
+    .strengths-grid {
+      max-width: 1040px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--border);
+    }
+    .strength-card {
+      background: #fff;
+      padding: 48px 36px;
+      text-align: center;
+    }
+    .strength-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .65rem; font-weight: 600; color: var(--primary);
+      letter-spacing: .15em;
+      margin-bottom: 20px;
+    }
+    .strength-card h4 {
+      font-size: 1.05rem; font-weight: 600; margin-bottom: 12px;
+      letter-spacing: .04em;
+    }
+    .strength-card p {
+      font-size: .82rem; color: var(--text-light); font-weight: 300;
+      line-height: 1.9;
+    }
+
+    /* ─── COLLABORATION ─── */
+    .collab {
+      background: var(--text);
+      color: #fff;
+    }
+    .collab .section-header .tag { color: var(--primary-light); }
+    .collab .section-header h2 { color: #fff; }
+    .collab .section-header p { color: rgba(255,255,255,.55); }
+    .collab-inner {
+      max-width: 700px; margin: 0 auto; text-align: center;
+    }
+    .collab-types {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      margin-bottom: 40px;
+    }
+    .collab-type {
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 8px 20px;
+      font-size: .82rem; font-weight: 300;
+      letter-spacing: .04em;
+    }
+    .btn-white {
+      background: #fff; color: var(--text);
+      border-radius: 2px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.15);
+    }
+    .btn-white:hover { box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #111;
+      color: rgba(255,255,255,.45);
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-weight: 600; font-size: 1.1rem;
+      color: rgba(255,255,255,.8); margin-bottom: 8px;
+      letter-spacing: .1em;
+    }
+    footer p { font-size: .78rem; font-weight: 300; }
+    .footer-links {
+      display: flex; gap: 28px; justify-content: center;
+      list-style: none; margin-top: 20px;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,.4); text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .75rem; transition: color .2s;
+    }
+    .footer-links a:hover { color: #fff; }
+
+    /* ─── SCROLL ANIMATION ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(250,247,244,.97);
+        backdrop-filter: blur(14px);
+        padding: 24px; gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .stat-number { font-size: 1.4rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .picks-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .sns-grid { grid-template-columns: repeat(2, 1fr); }
+      .strengths-grid { grid-template-columns: 1fr; }
+      .hero-bg { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-logo"><span>旅</span>とこ</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">私たちについて</a></li>
+      <li><a href="#videos">動画</a></li>
+      <li><a href="#popular">人気コンテンツ</a></li>
+      <li><a href="#sns">SNS</a></li>
+      <li><a href="#collab">お仕事依頼</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://i.ytimg.com/vi/nKS79yPFHqc/hq720.jpg" alt="" />
+      <img src="https://i.ytimg.com/vi/fYi6G96wM8c/hq720.jpg" alt="" />
+      <img src="https://i.ytimg.com/vi/FtmyCnuHFEw/hq720.jpg" alt="" />
+      <img src="https://i.ytimg.com/vi/NeYM9mz_5aM/hq720.jpg" alt="" />
+      <img src="https://i.ytimg.com/vi/zVC8vR8oUBM/hq720.jpg" alt="" />
+      <img src="https://i.ytimg.com/vi/as-hClamvnw/hq720.jpg" alt="" />
+      <img src="https://i.ytimg.com/vi/39CeI_TK6a0/hq720.jpg" alt="" />
+      <img src="https://i.ytimg.com/vi/mlhez469kZ8/hq720.jpg" alt="" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <p class="hero-sub">世界を旅したカップルが関西をご案内</p>
+      <h1>
+        明日、<em>行きたくなる</em><br />
+        関西のおでかけ情報
+      </h1>
+      <p class="hero-desc">
+        世界一周を経験した旅好きカップルが、大阪を拠点に<br />
+        関西のデートスポット・旅行情報をお届けします
+      </p>
+      <div class="hero-buttons">
+        <a href="#sns" class="btn btn-primary">SNSをフォローする</a>
+        <a href="#collab" class="btn btn-outline">お仕事の依頼</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">50万+</div>
+          <div class="stat-label">総フォロワー</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">30+</div>
+          <div class="stat-label">訪問国数</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1,000+</div>
+          <div class="stat-label">紹介スポット</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-header fade-up">
+      <div class="tag">About Us</div>
+      <h2>旅とこについて</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <img src="https://i.ytimg.com/vi/nKS79yPFHqc/hq720.jpg" alt="秋だけの絶景" />
+        <img src="https://i.ytimg.com/vi/fYi6G96wM8c/hq720.jpg" alt="秋の電車旅" />
+      </div>
+      <div class="about-text fade-up">
+        <h3>世界を旅して見つけた、<br />関西の魅力を届けたい。</h3>
+        <p>
+          「旅とこ」は、世界を2周した経験を持つ旅好きカップルが運営する
+          関西発のおでかけ情報メディアです。
+        </p>
+        <p>
+          大阪・京都・神戸・奈良を中心に、ちょっと変わった面白スポットから
+          映える絶景スポット、コスパ最強のホテルまで、
+          「明日行ってみたい」と思える情報をお届けしています。
+        </p>
+        <p>
+          世界中を旅してきたからこそ分かる、日本・関西の素晴らしさ。
+          その魅力を一人でも多くの人に届けることが私たちのミッションです。
+        </p>
+        <div class="about-tags">
+          <span class="about-tag">世界2周</span>
+          <span class="about-tag">大阪拠点</span>
+          <span class="about-tag">カップル運営</span>
+          <span class="about-tag">撮影 & 編集</span>
+          <span class="about-tag">動画クリエイター</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO GALLERY -->
+  <section id="videos">
+    <div class="section-header fade-up">
+      <div class="tag">Short Videos</div>
+      <h2>最新のショート動画</h2>
+      <p>関西のおでかけが楽しくなるショート動画を毎日更新中</p>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-item fade-up" href="https://www.youtube.com/shorts/a6yFVJYRibE" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/a6yFVJYRibE/hq720.jpg" alt="20時間ごろごろし放題の温泉" />
+        <div class="gallery-play"></div>
+        <div class="gallery-overlay">
+          <div class="gallery-title">20時間ごろごろし放題の温泉</div>
+          <div class="gallery-views">993 views</div>
+        </div>
+      </a>
+      <a class="gallery-item fade-up" href="https://www.youtube.com/shorts/qWntkv2OVBU" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/qWntkv2OVBU/hq720.jpg" alt="巨大テトリスが京都駅に登場" />
+        <div class="gallery-play"></div>
+        <div class="gallery-overlay">
+          <div class="gallery-title">巨大テトリスが京都駅に登場</div>
+          <div class="gallery-views">2,057 views</div>
+        </div>
+      </a>
+      <a class="gallery-item fade-up" href="https://www.youtube.com/shorts/ecMrfQ9YDZE" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/ecMrfQ9YDZE/hq720.jpg" alt="世界に一つだけお揃い作り" />
+        <div class="gallery-play"></div>
+        <div class="gallery-overlay">
+          <div class="gallery-title">世界に一つだけお揃い作り</div>
+          <div class="gallery-views">3,603 views</div>
+        </div>
+      </a>
+      <a class="gallery-item fade-up" href="https://www.youtube.com/shorts/mw8tTxdJKDk" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/mw8tTxdJKDk/hq720.jpg" alt="服に貼れちゃう恋みくじ!?" />
+        <div class="gallery-play"></div>
+        <div class="gallery-overlay">
+          <div class="gallery-title">服に貼れちゃう恋みくじ!?</div>
+          <div class="gallery-views">3,978 views</div>
+        </div>
+      </a>
+      <a class="gallery-item fade-up" href="https://www.youtube.com/shorts/xmZPqLaJPJw" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/xmZPqLaJPJw/hq720.jpg" alt="大阪超ド定番新世界デート" />
+        <div class="gallery-play"></div>
+        <div class="gallery-overlay">
+          <div class="gallery-title">大阪超ド定番新世界デート</div>
+          <div class="gallery-views">744 views</div>
+        </div>
+      </a>
+      <a class="gallery-item fade-up" href="https://www.youtube.com/shorts/4cL8VqHNQgI" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/4cL8VqHNQgI/hq720.jpg" alt="大阪から1時間 癒しの日帰り旅" />
+        <div class="gallery-play"></div>
+        <div class="gallery-overlay">
+          <div class="gallery-title">大阪から1時間 癒しの日帰り旅</div>
+          <div class="gallery-views">2,189 views</div>
+        </div>
+      </a>
+      <a class="gallery-item fade-up" href="https://www.youtube.com/shorts/4fQw53gcA-E" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/4fQw53gcA-E/hq720.jpg" alt="滞在時間8時間 日帰り韓国旅" />
+        <div class="gallery-play"></div>
+        <div class="gallery-overlay">
+          <div class="gallery-title">滞在時間8時間 日帰り韓国旅</div>
+          <div class="gallery-views">3,240 views</div>
+        </div>
+      </a>
+      <a class="gallery-item fade-up" href="https://www.youtube.com/shorts/L_qZLqzK6S8" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/L_qZLqzK6S8/hq720.jpg" alt="【和歌山】穴場すぎる…絶景スポット" />
+        <div class="gallery-play"></div>
+        <div class="gallery-overlay">
+          <div class="gallery-title">和歌山・穴場すぎる絶景スポット</div>
+          <div class="gallery-views">1,089 views</div>
+        </div>
+      </a>
+    </div>
+    <div class="gallery-more fade-up">
+      <a href="https://www.youtube.com/@tabitoko_kansai/shorts" class="btn btn-outline" target="_blank" rel="noopener">
+        すべての動画を見る
+      </a>
+    </div>
+  </section>
+
+  <!-- POPULAR PICKS -->
+  <section class="picks" id="popular">
+    <div class="section-header fade-up">
+      <div class="tag">Popular</div>
+      <h2>人気コンテンツ</h2>
+      <p>多くの方に見ていただいた注目の動画</p>
+    </div>
+    <div class="picks-grid">
+      <a class="pick-card fade-up" href="https://www.youtube.com/shorts/nKS79yPFHqc" target="_blank" rel="noopener">
+        <div class="pick-thumb">
+          <img src="https://i.ytimg.com/vi/nKS79yPFHqc/hq720.jpg" alt="秋だけの絶景撮ってみた" />
+          <div class="pick-badge">1.4M VIEWS</div>
+        </div>
+        <h4>秋だけの絶景撮ってみた</h4>
+        <div class="pick-meta">141万回再生</div>
+      </a>
+      <a class="pick-card fade-up" href="https://www.youtube.com/shorts/fYi6G96wM8c" target="_blank" rel="noopener">
+        <div class="pick-thumb">
+          <img src="https://i.ytimg.com/vi/fYi6G96wM8c/hq720.jpg" alt="秋の電車旅が美しすぎた" />
+          <div class="pick-badge">1.1M VIEWS</div>
+        </div>
+        <h4>DJI Osmo Action 6 持って秋の電車旅が美しすぎた</h4>
+        <div class="pick-meta">111万回再生</div>
+      </a>
+      <a class="pick-card fade-up" href="https://www.youtube.com/shorts/as-hClamvnw" target="_blank" rel="noopener">
+        <div class="pick-thumb">
+          <img src="https://i.ytimg.com/vi/as-hClamvnw/hq720.jpg" alt="鈴木のりたけ大ピンチ展" />
+          <div class="pick-badge">20K VIEWS</div>
+        </div>
+        <h4>鈴木のりたけ大ピンチ展</h4>
+        <div class="pick-meta">2万回再生</div>
+      </a>
+      <a class="pick-card fade-up" href="https://www.youtube.com/shorts/FtmyCnuHFEw" target="_blank" rel="noopener">
+        <div class="pick-thumb">
+          <img src="https://i.ytimg.com/vi/FtmyCnuHFEw/hq720.jpg" alt="日本最大級のチームラボ" />
+          <div class="pick-badge">16K VIEWS</div>
+        </div>
+        <h4>京都・日本最大級のチームラボ</h4>
+        <div class="pick-meta">1.6万回再生</div>
+      </a>
+      <a class="pick-card fade-up" href="https://www.youtube.com/shorts/AxJJH8Lc9GU" target="_blank" rel="noopener">
+        <div class="pick-thumb">
+          <img src="https://i.ytimg.com/vi/AxJJH8Lc9GU/hq720.jpg" alt="大阪なんばで0円デート" />
+          <div class="pick-badge">12K VIEWS</div>
+        </div>
+        <h4>大阪なんばで0円デート</h4>
+        <div class="pick-meta">1.2万回再生</div>
+      </a>
+      <a class="pick-card fade-up" href="https://www.youtube.com/shorts/NeYM9mz_5aM" target="_blank" rel="noopener">
+        <div class="pick-thumb">
+          <img src="https://i.ytimg.com/vi/NeYM9mz_5aM/hq720.jpg" alt="光の遊園地 ひらかたパーク" />
+          <div class="pick-badge">11K VIEWS</div>
+        </div>
+        <h4>可愛すぎる…光の遊園地 ひらかたパーク</h4>
+        <div class="pick-meta">1.1万回再生</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SNS -->
+  <section id="sns">
+    <div class="section-header fade-up">
+      <div class="tag">Follow Us</div>
+      <h2>SNSをチェック</h2>
+      <p>各プラットフォームで最新のおでかけ情報を発信中</p>
+    </div>
+    <div class="sns-grid">
+      <a class="sns-card fade-up" href="https://www.instagram.com/tabitoko_kansai/" target="_blank" rel="noopener">
+        <div class="sns-icon sns-ig">IG</div>
+        <h5>Instagram</h5>
+        <p>写真で巡る関西の旅</p>
+        <div class="sns-handle">@tabitoko_kansai</div>
+      </a>
+      <a class="sns-card fade-up" href="https://www.tiktok.com/@tabitoko_kansai" target="_blank" rel="noopener">
+        <div class="sns-icon sns-tt">TT</div>
+        <h5>TikTok</h5>
+        <p>サクッと見れるショート動画</p>
+        <div class="sns-handle">@tabitoko_kansai</div>
+      </a>
+      <a class="sns-card fade-up" href="https://www.youtube.com/@tabitoko_kansai" target="_blank" rel="noopener">
+        <div class="sns-icon sns-yt">YT</div>
+        <h5>YouTube</h5>
+        <p>じっくり楽しむ旅Vlog</p>
+        <div class="sns-handle">@tabitoko_kansai</div>
+      </a>
+      <a class="sns-card fade-up" href="https://www.lemon8-app.com/@tabitoko_kansai" target="_blank" rel="noopener">
+        <div class="sns-icon sns-lm">L8</div>
+        <h5>Lemon8</h5>
+        <p>まとめ記事でじっくり</p>
+        <div class="sns-handle">@tabitoko_kansai</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- STRENGTHS -->
+  <section class="strengths" id="strengths">
+    <div class="section-header fade-up">
+      <div class="tag">Our Strengths</div>
+      <h2>旅とこの強み</h2>
+      <p>企業様・自治体様とのコラボレーションで選ばれる理由</p>
+    </div>
+    <div class="strengths-grid fade-up">
+      <div class="strength-card">
+        <div class="strength-num">01</div>
+        <h4>世界2周の経験値</h4>
+        <p>30ヵ国以上を巡った経験から、独自の視点で魅力を引き出します。一般的な紹介では終わらない深い切り口が強みです。</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-num">02</div>
+        <h4>高品質な映像制作</h4>
+        <p>企画・撮影・編集まで一貫してクリエイティブを制作。ショート動画からVlogまで幅広い映像表現が可能です。</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-num">03</div>
+        <h4>マルチプラットフォーム</h4>
+        <p>Instagram・TikTok・YouTube・Lemon8の4媒体で同時展開。各プラットフォームに最適化したコンテンツをお届けします。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLABORATION -->
+  <section class="collab" id="collab">
+    <div class="collab-inner">
+      <div class="section-header fade-up">
+        <div class="tag">Collaboration</div>
+        <h2>お仕事のご依頼</h2>
+        <p>旅行・観光・グルメ・ホテル関連の企業様、自治体様からのお仕事を承っております</p>
+      </div>
+      <div class="collab-types fade-up">
+        <span class="collab-type">施設PR</span>
+        <span class="collab-type">ホテル宿泊レビュー</span>
+        <span class="collab-type">動画制作</span>
+        <span class="collab-type">写真撮影</span>
+        <span class="collab-type">観光PR</span>
+        <span class="collab-type">グルメレポート</span>
+        <span class="collab-type">SNS運用代行</span>
+        <span class="collab-type">イベント出演</span>
+      </div>
+      <div class="fade-up">
+        <p style="margin-bottom:28px;color:rgba(255,255,255,.55);font-size:.88rem;font-weight:300;">
+          所属：株式会社LP<br />
+          お仕事のご相談は下記よりお気軽にお問い合わせください
+        </p>
+        <a href="https://lp-inc.co.jp/creators/%E6%97%85%E3%81%A8%E3%81%93/" class="btn btn-white" target="_blank" rel="noopener">
+          お問い合わせはこちら
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">旅とこ</div>
+    <p>大阪発・関西のデートや旅行はお任せ</p>
+    <ul class="footer-links">
+      <li><a href="https://www.instagram.com/tabitoko_kansai/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@tabitoko_kansai" target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href="https://www.youtube.com/@tabitoko_kansai" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://www.lemon8-app.com/@tabitoko_kansai" target="_blank" rel="noopener">Lemon8</a></li>
+    </ul>
+    <p style="margin-top:24px;font-size:.7rem;">&copy; 2026 旅とこ All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.stat-number').forEach(el => {
+            const text = el.textContent;
+            const match = text.match(/^([\d,]+)/);
+            if (!match) return;
+            const target = parseInt(match[1].replace(/,/g, ''));
+            const suffix = text.replace(match[1], '');
+            let current = 0;
+            const step = Math.max(1, Math.floor(target / 60));
+            const timer = setInterval(() => {
+              current += step;
+              if (current >= target) { current = target; clearInterval(timer); }
+              el.textContent = current.toLocaleString() + suffix;
+            }, 20);
+          });
+          statObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.hero-stats').forEach(el => statObserver.observe(el));
+  </script>
+</body>
+</html>
